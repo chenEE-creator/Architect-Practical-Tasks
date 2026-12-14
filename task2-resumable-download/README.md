@@ -16,12 +16,48 @@ download(url, path, sha256="<hex>")                                  # 可选：
 
 ```bash
 cd task2-resumable-download/releases
-sha256sum -c resumable-download-v0.4.1.zip.sha256     # 校验包完整
-unzip resumable-download-v0.4.1.zip && cd resumable-download-v0.4.1
+sha256sum -c resumable-download-v0.4.2.zip.sha256     # 校验包完整
+unzip resumable-download-v0.4.2.zip && cd resumable-download-v0.4.2
 python3 -m unittest discover -s tests -v
 ```
 
 重新打包：`python3 scripts/make_release.py`（基于已提交内容；旧版本用 `python3 scripts/make_release.py <提交> --version x.y.z`）。
+
+## 函数实现与调用位置
+
+伪代码见 [docs/02-design-pseudocode.md](docs/02-design-pseudocode.md)。下列截图由源码直接渲染（`scripts/render_code.py`），左侧为真实行号。
+
+| 位置 | 说明 |
+| --- | --- |
+| `resumable_download.py:117` | `download(url, save_path)` 入口 |
+| `resumable_download.py:152` | `_run`：续传核心逻辑（Range / If-Range / 200 / 206 / 416 处理） |
+| `examples/basic_usage.py:13` | 最简调用：`download(url, save_path)` |
+| `scripts/demo_interrupt_resume.py:41,47,67` | 中断后再次调用续传 |
+| `tests/test_download.py` | 各测试用例中的调用 |
+
+**函数定义 `download(url, save_path)`**
+
+![download 函数](screenshots/04-download-function.png)
+
+**续传核心逻辑 `_run`**
+
+![核心逻辑](screenshots/05-download-core-logic.png)
+
+**调用示例 `examples/basic_usage.py`**
+
+![调用示例](screenshots/06-call-site-basic-usage.png)
+
+**调用示例运行结果**（用 `python3 -m http.server` 提供文件，下载后 SHA-256 与源文件一致）
+
+![调用示例运行](screenshots/07-basic-usage-run.png)
+
+**演示脚本中的调用：中断 → 再次以相同参数调用 → 续传**
+
+![演示脚本调用](screenshots/08-call-sites-demo.png)
+
+**测试中的调用：断网续传与进程被杀续传**
+
+![测试调用](screenshots/09-call-sites-tests.png)
 
 ## 测试截图
 

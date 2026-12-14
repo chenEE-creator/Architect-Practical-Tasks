@@ -85,7 +85,19 @@ function finalize():
     delete meta
 ```
 
-## 4. 关键取舍
+## 4. 伪代码与源码对应
+
+| 伪代码 | 源码 |
+| --- | --- |
+| `function download` | `resumable_download.py:117` `download()` |
+| 读取元数据、计算 offset、请求与状态码分支 | `resumable_download.py:152` `_run()` |
+| `function stream` | `resumable_download.py:225` `_stream()` |
+| `function finalize` | `resumable_download.py` `_finalize()` |
+| 调用方 | `examples/basic_usage.py`、`scripts/demo_interrupt_resume.py`、`tests/test_download.py` |
+
+截图见 `screenshots/04` ~ `09`。
+
+## 5. 关键取舍
 
 | 决策 | 备选 | 选择理由 |
 | --- | --- | --- |

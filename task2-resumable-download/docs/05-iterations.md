@@ -27,12 +27,19 @@
 - 新增 `scripts/make_release.py`：从已提交的 `task2-resumable-download/` 生成发布包，不包含任务一的任何内容。
 - 代码逻辑与测试无改动。
 
-## v0.4.1 — 测试截图与演示脚本（本次）
+## v0.4.1 — 测试截图与演示脚本
 
 - 新增 `scripts/demo_interrupt_resume.py`：演示断网与 `SIGKILL` 后的续传过程（使用本地测试服务器，无需联网）。
 - 新增 `screenshots/`：测试运行、中断续传演示、发布包校验的截图，以及对应的原始文本输出（`.txt`）。
 - 新增 `scripts/render_terminal.py`：把真实终端输出渲染成 PNG，截图可复现。
 - 下载逻辑与测试无改动，按版本规则升修订号。
+
+## v0.4.2 — 函数与调用位置截图（本次）
+
+- 新增 `examples/basic_usage.py`：最简调用 `download(url, save_path)`。
+- 新增 `scripts/render_code.py` 与截图 04 ~ 09：`download` 函数定义、续传核心逻辑、调用示例及运行结果、演示脚本和测试中的调用位置。
+- `docs/02-design-pseudocode.md` 增加伪代码与源码行号对应表。
+- 下载逻辑与测试无改动。
 
 ## 版本规则
 

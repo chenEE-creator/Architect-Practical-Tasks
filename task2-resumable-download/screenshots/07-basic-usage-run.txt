@@ -1,0 +1,4 @@
+saved 3,000,000 bytes to /tmp/dl/sample.bin
+$ sha256sum /tmp/srv/sample.bin /tmp/dl/sample.bin
+8f267bd2d4db5f01a3a3c9c256d2e5789c59c8acffb4847c0c82a7555318a4bb  /tmp/srv/sample.bin
+8f267bd2d4db5f01a3a3c9c256d2e5789c59c8acffb4847c0c82a7555318a4bb  /tmp/dl/sample.bin
