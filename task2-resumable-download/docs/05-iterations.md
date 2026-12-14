@@ -19,10 +19,10 @@
 - 新增 `docs/`：需求规格、设计与伪代码、问题记录、进度报告、迭代记录。
 - 代码与测试无改动。
 
-## v0.4 — 版本化与发布包（本次）
+## v0.4 — 版本化与发布包（提交 `d89de91`）
 
 - 引入版本号：`VERSION` 文件与 `resumable_download.__version__`（均为 `0.4.0`），User-Agent 带版本号。
-- 每个版本打 Git 标签 `task2-v<版本>`（v0.1.0 ~ v0.4.0），只对应任务二。
+- 每个版本对应一个提交（见各节标题），发布包均从该提交的 `task2-resumable-download/` 生成。
 - 新增 `releases/` 目录：每个版本一个可下载的 zip 包及其 `.sha256` 校验文件。
 - 新增 `scripts/make_release.py`：从已提交的 `task2-resumable-download/` 生成发布包，不包含任务一的任何内容。
 - 代码逻辑与测试无改动。
@@ -30,7 +30,8 @@
 ## 版本规则
 
 - 版本号格式 `主.次.修订`。修改下载逻辑或接口升次版本；仅修复缺陷或文档升修订号。
-- 发布步骤：改 `VERSION` 与 `__version__` → 更新本文件 → 跑测试 → 提交 → `python3 scripts/make_release.py` → 提交 `releases/` → 打标签 `task2-v<版本>`。
+- 发布步骤：改 `VERSION` 与 `__version__` → 更新本文件 → 跑测试 → 提交 → `python3 scripts/make_release.py` → 提交 `releases/`。
+- 如需 Git 标签（可选）：`git tag task2-v0.4.0 d89de91 && git push origin --tags`，其他版本同理。
 
 ## 后续计划
 
