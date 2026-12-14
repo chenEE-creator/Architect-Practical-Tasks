@@ -1,6 +1,6 @@
 # 任务二：可断点续传的 `download(url, save_path)`
 
-纯 Python 标准库实现（Python 3.9+，无第三方依赖，Linux/macOS 验证；Windows 仅缺少进程互斥锁）。
+纯 Python 标准库实现，无第三方依赖。需要 Python 3.9+（测试用到 `random.randbytes`），实际在 Linux + Python 3.13 上跑通；macOS 同为 POSIX，应可直接运行；Windows 上没有进程互斥锁，且 `SIGKILL` 用例未验证。
 
 ```python
 from resumable_download import download
@@ -29,6 +29,8 @@ python3 -m unittest discover -s tests -v      # 约 6 秒，10 个用例
 | `test_remote_file_changed_restarts` | 续传前远端文件已更新（ETag 变化） | `If-Range` 失败，从头重下，不会新旧内容混合 |
 | `test_checksum_ok_and_mismatch` | SHA-256 校验 | 不匹配时抛 `ChecksumMismatch` 并清理残留 |
 | `test_existing_file_is_not_downloaded_again` / `test_plain_download` | 幂等 / 正常路径 | 已有文件不再发请求 |
+
+机器重启无法在单元测试里真实触发：重启后磁盘上的状态与"进程被杀"相同，唯一区别是未 fsync 的尾部可能丢失或损坏，这由 `test_untrusted_tail_is_discarded` 覆盖。
 
 ## 设计说明
 
