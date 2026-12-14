@@ -19,7 +19,11 @@ SUBDIR = "task2-resumable-download"
 
 
 def git(*args: str) -> bytes:
-    return subprocess.run(["git", "-C", HERE, *args], check=True, capture_output=True).stdout
+    # Run from the repository root: from a subdirectory `git archive` limits
+    # the archive to that subdirectory's paths and would produce an empty zip.
+    root = subprocess.run(["git", "-C", HERE, "rev-parse", "--show-toplevel"],
+                          check=True, capture_output=True, text=True).stdout.strip()
+    return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True).stdout
 
 
 def main() -> None:
@@ -39,6 +43,9 @@ def main() -> None:
             if info.filename.startswith(f"{name}/releases/"):
                 continue
             dst.writestr(info, src.read(info))
+    with zipfile.ZipFile(path) as check:
+        if len(check.namelist()) < 3:
+            raise SystemExit(f"{path} looks empty; aborting")
     digest = hashlib.sha256(open(path, "rb").read()).hexdigest()
     with open(path + ".sha256", "w") as f:
         f.write(f"{digest}  {name}.zip\n")
