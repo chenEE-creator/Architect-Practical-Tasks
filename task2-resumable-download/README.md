@@ -8,6 +8,16 @@ download("https://example.com/big.iso", "/data/big.iso")            # 被打断�
 download(url, path, sha256="<hex>")                                  # 可选：校验最终内容
 ```
 
+## 工程文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [docs/01-requirements.md](docs/01-requirements.md) | 需求规格（功能 / 非功能需求、验收用例、范围外） |
+| [docs/02-design-pseudocode.md](docs/02-design-pseudocode.md) | 设计、状态流转与伪代码、关键取舍 |
+| [docs/03-issue-log.md](docs/03-issue-log.md) | 问题记录与已知限制 |
+| [docs/04-status-report.md](docs/04-status-report.md) | 进度状态报告 |
+| [docs/05-iterations.md](docs/05-iterations.md) | 迭代记录 |
+
 ## 本地运行与验证
 
 ```bash
