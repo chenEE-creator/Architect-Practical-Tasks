@@ -16,12 +16,28 @@ download(url, path, sha256="<hex>")                                  # 可选：
 
 ```bash
 cd task2-resumable-download/releases
-sha256sum -c resumable-download-v0.4.0.zip.sha256     # 校验包完整
-unzip resumable-download-v0.4.0.zip && cd resumable-download-v0.4.0
+sha256sum -c resumable-download-v0.4.1.zip.sha256     # 校验包完整
+unzip resumable-download-v0.4.1.zip && cd resumable-download-v0.4.1
 python3 -m unittest discover -s tests -v
 ```
 
 重新打包：`python3 scripts/make_release.py`（基于已提交内容；旧版本用 `python3 scripts/make_release.py <提交> --version x.y.z`）。
+
+## 测试截图
+
+以下截图由真实运行输出渲染（`scripts/render_terminal.py`），原始文本见 [`screenshots/`](screenshots/) 下同名 `.txt`。
+
+**1. 全部测试用例（10/10 通过）**
+
+![单元测试](screenshots/01-unit-tests.png)
+
+**2. 中断与续传演示**（`python3 scripts/demo_interrupt_resume.py`）：断网后从 1,500,000 字节续传；进程被 `SIGKILL` 后从已落盘偏移续传，两次 SHA-256 均与原文件一致。
+
+![中断续传演示](screenshots/02-interrupt-resume-demo.png)
+
+**3. 发布包校验**：校验 zip 的 SHA-256，解压后在包内跑测试。
+
+![发布包校验](screenshots/03-release-verify.png)
 
 ## 工程文档
 

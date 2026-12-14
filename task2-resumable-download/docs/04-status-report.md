@@ -1,6 +1,6 @@
 # 04 进度状态报告
 
-**报告日期：** 2026-12-14　**当前版本：** v0.4.0　**总体状态：** 🟢 功能完成，测试全部通过
+**报告日期：** 2026-12-14　**当前版本：** v0.4.1　**总体状态：** 🟢 功能完成，测试全部通过
 
 ## 1. 需求完成情况
 
@@ -18,6 +18,8 @@
 | 耗时 | 约 5.6 秒 |
 | 稳定性 | 连续运行 3 次全部通过；以 `-W error::ResourceWarning` 运行通过 |
 | 环境 | Linux，Python 3.13 |
+
+截图：见 `screenshots/` 与 README“测试截图”一节。
 
 复现命令：`cd task2-resumable-download && python3 -m unittest discover -s tests -v`
 
