@@ -1,0 +1,17 @@
+test_checksum_ok_and_mismatch (test_download.DownloadTests.test_checksum_ok_and_mismatch) ... ok
+test_connection_drop_then_resume (test_download.DownloadTests.test_connection_drop_then_resume) ... ok
+test_existing_file_is_not_downloaded_again (test_download.DownloadTests.test_existing_file_is_not_downloaded_again) ... ok
+test_killed_after_last_byte_before_rename (test_download.DownloadTests.test_killed_after_last_byte_before_rename)
+Whole file is in .part and recorded; server answers 416 -> just finalize. ... ok
+test_plain_download (test_download.DownloadTests.test_plain_download) ... ok
+test_process_killed_then_resume (test_download.DownloadTests.test_process_killed_then_resume) ... ok
+test_remote_file_changed_restarts (test_download.DownloadTests.test_remote_file_changed_restarts) ... ok
+test_repeated_drops_eventually_complete (test_download.DownloadTests.test_repeated_drops_eventually_complete) ... ok
+test_server_without_range_support_restarts (test_download.DownloadTests.test_server_without_range_support_restarts) ... ok
+test_untrusted_tail_is_discarded (test_download.DownloadTests.test_untrusted_tail_is_discarded)
+Simulates power loss: file tail past the last fsync holds garbage. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 5.612s
+
+OK

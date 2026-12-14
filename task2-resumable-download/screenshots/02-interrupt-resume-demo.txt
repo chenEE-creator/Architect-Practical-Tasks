@@ -1,0 +1,14 @@
+resumable-download v0.4.1  |  file size 4,194,304 bytes
+
+[1] Network drop
+    interrupted: IncompleteDownload: connection closed after 1500000 of 4194304 bytes
+    .part on disk: 1,500,000 bytes, final file exists: False
+    resume request: Range='bytes=1500000-' If-Range='"v1"'
+    sha256 expected 5a03416c32283454  got 5a03416c32283454  -> OK
+
+[2] Process killed (SIGKILL)
+    child pid 605 killed, exit code -9
+    .part on disk: 1,015,808 bytes, recorded synced offset: 983,040
+    resume request: Range='bytes=983040-'
+    sha256 expected 5a03416c32283454  got 5a03416c32283454  -> OK
+    leftovers: ['a.bin', 'b.bin']
