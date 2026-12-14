@@ -21,7 +21,7 @@ unzip resumable-download-v0.4.0.zip && cd resumable-download-v0.4.0
 python3 -m unittest discover -s tests -v
 ```
 
-重新打包：`scripts/make_release.sh`（基于已提交内容）。
+重新打包：`python3 scripts/make_release.py`（基于已提交内容；旧版本用 `python3 scripts/make_release.py <提交> --version x.y.z`）。
 
 ## 工程文档
 
