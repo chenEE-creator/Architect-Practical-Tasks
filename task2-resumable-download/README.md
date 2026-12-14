@@ -8,6 +8,21 @@ download("https://example.com/big.iso", "/data/big.iso")            # 被打断�
 download(url, path, sha256="<hex>")                                  # 可选：校验最终内容
 ```
 
+## 版本与发布包
+
+当前版本见 [`VERSION`](VERSION)（代码中为 `resumable_download.__version__`），变更见 [迭代记录](docs/05-iterations.md)。
+
+[`releases/`](releases/) 下为各版本的 zip 包（只含任务二），可直接下载解压运行：
+
+```bash
+cd task2-resumable-download/releases
+sha256sum -c resumable-download-v0.4.0.zip.sha256     # 校验包完整
+unzip resumable-download-v0.4.0.zip && cd resumable-download-v0.4.0
+python3 -m unittest discover -s tests -v
+```
+
+重新打包：`scripts/make_release.sh`（基于已提交内容）。
+
 ## 工程文档
 
 | 文档 | 内容 |

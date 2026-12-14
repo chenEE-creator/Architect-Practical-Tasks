@@ -19,7 +19,9 @@ import urllib.error
 import urllib.request
 from typing import Optional
 
-__all__ = ["download", "DownloadError", "IncompleteDownload", "ChecksumMismatch"]
+__version__ = "0.4.0"
+
+__all__ = ["__version__", "download", "DownloadError", "IncompleteDownload", "ChecksumMismatch"]
 
 CHUNK_SIZE = 64 * 1024
 SYNC_EVERY = 1024 * 1024  # fsync the .part file and record progress every 1 MiB
@@ -163,7 +165,7 @@ def _run(url, save_path, part, meta_path, sha256, chunk_size, sync_every, timeou
         meta = None
 
     for _ in range(2):  # at most one forced restart from zero
-        headers = {"Accept-Encoding": "identity", "User-Agent": "resumable-download/1.0"}
+        headers = {"Accept-Encoding": "identity", "User-Agent": f"resumable-download/{__version__}"}
         if offset > 0:
             headers["Range"] = f"bytes={offset}-"
             headers["If-Range"] = _validator(meta.get("etag"), meta.get("last_modified"))
